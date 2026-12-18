@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Tewinpagti | Portfolio</title>
+<meta name="claude:search" content="A simple personal portfolio page on a plain light grey background: a header with a round photo, name, tagline and text links, then a main column with About Me, projects with screenshots and bullet points, and contact links at the bottom. Similar to a minimal student developer portfolio.">
+<meta name="description" content="Nathan Tewinpagti, computer science student at UC San Diego. Projects and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f0f0f0;color:#1a1a1a;font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;color:#111}
+a{color:#0b44c9}
+a:focus-visible{outline:3px solid #0b44c9;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+h2{font-size:22px;margin:40px 0 14px}
+section:first-child h2{margin-top:0}
+
+/* Header */
+.top{display:flex;align-items:center;gap:28px;padding:64px 20px 40px;border-bottom:1px solid #d6d6d6}
+.photo{width:120px;height:120px;border-radius:50%;flex:none;background:#d9d9d9;display:grid;place-items:center;font:700 38px Inter,sans-serif;color:#777;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.top h1{font-size:clamp(30px,5vw,40px);line-height:1.1}
+.tag{color:#555;margin:6px 0 10px}
+.links a{margin-right:16px}
+@media(max-width:600px){.top{flex-direction:column;align-items:flex-start;gap:16px;padding-top:40px}.photo{width:96px;height:96px;font-size:30px}}
+
+/* Columns */
+.cols{padding-top:40px;padding-bottom:40px}
+
+/* Projects */
+.project{margin-bottom:36px}
+.project:last-child{margin-bottom:0}
+.project h3{font-size:18px}
+.project .sub{color:#555;margin:2px 0 10px}
+.project ul{margin:10px 0;padding-left:22px}
+.project li{margin:3px 0}
+.banner{display:grid;place-items:center;aspect-ratio:12/5;max-width:520px;background:#d9d9d9;border:1px solid #999;color:#444;font:700 clamp(22px,4vw,32px) Inter,sans-serif;text-align:center;padding:12px}
+.shots{display:grid;gap:10px;margin:4px 0 0}
+.project img{display:block;width:100%;height:auto;border:1px solid #bbb}
+.tech{color:#555;font-size:14px;margin:6px 0 0}
+
+
+
+section.bottom{padding-bottom:48px}section.bottom h2{margin-top:0}.contact{margin:0}.contact span{margin:0 8px;color:#777}
+footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 40px}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <!-- To use a photo: save it as images/photo.jpg and replace NT with
+       <img src="images/photo.jpg" alt="Nathan Tewinpagti"> -->
+  <div class="photo" aria-hidden="true">NT</div>
+  <div>
+    <h1>Nathan Tewinpagti</h1>
+    <p class="tag">MS student at UCSD</p>
+    <nav class="links"><a href="https://github.com/naedtan">GitHub</a><a href="https://www.linkedin.com/in/nahtant">LinkedIn</a><a href="mailto:ntewinpagti@ucsd.edu">Email</a></nav>
+  </div>
+</header>
+
+<div class="wrap cols">
+  <main>
+    <section>
+      <h2>About Me</h2>
+      <p>I'm a Computer Science MS student at UC San Diego, where I also earned my BS. I like building and optimizing fast, low-level software in C/C++ and Java. Before grad school I spent three summers as a software engineering intern on payment systems, building a point-of-sale terminal at IP Payment Solutions and a high-throughput settlement backend for Krungsri Bank at Beryl8. Outside of work I build full-stack side projects, most recently an NBA fantasy stats app.</p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <!-- To add a project, copy the whole article block below (from the opening
+           article tag to its closing tag) and edit it. For a screenshot, put the
+           image in images/ and replace the banner div with
+           <img src="images/your-shot.png" alt="What it shows"> -->
+
+      <article class="project">
+        <h3>Courtside</h3>
+        <p class="sub">NBA fantasy projections for points leagues</p>
+        <div class="shots">
+          <img src="images/courtside-projections.jpg" alt="Courtside projections table: players ranked by projected fantasy points with a likely range and Sleeper's projection" width="1280" height="800">
+          <img src="images/courtside-home.jpg" alt="Courtside home page: tonight's top projections and game schedule" width="1280" height="800">
+        </div>
+        <ul>
+          <li>Built a projection model that predicts each player's minutes and fantasy points per minute, blended with a direct LightGBM model, using only pre-game information such as minute trends, teammates out, opponent defense and pace.</li>
+          <li>Checked it with a weekly walk-forward backtest against season averages, last-10-game averages and Sleeper's own projections.</li>
+          <li>Made a React site showing tonight's games, every player ranked by projected points with a likely range, and your Sleeper matchup with chance to win, rescored for your league's settings.</li>
+          <li>No server: a GitHub Action pulls new Sleeper data every 3 hours, retrains the model and deploys the results to Vercel. A Refresh button triggers a new run for late injury news.</li>
+        </ul>
+        <p class="tech">Python, Pandas, LightGBM, scikit-learn, React, Vite, Tailwind CSS, GitHub Actions, Vercel</p>
+        <p class="tech"><a href="https://nearcourtside.vercel.app">Live site</a> &nbsp; <a href="https://github.com/naedtan/courtside">GitHub</a></p>
+      </article>
+    </section>
+  </main>
+</div>
+
+<section class="wrap bottom">
+  <h2>Contact</h2>
+  <p class="contact"><a href="mailto:ntewinpagti@ucsd.edu">Email</a><span>|</span><a href="https://www.linkedin.com/in/nahtant">LinkedIn</a></p>
+</section>
+
+<footer class="wrap">Nathan Tewinpagti</footer>
+</body>
+</html>
