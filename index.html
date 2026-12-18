@@ -35,12 +35,10 @@ section:first-child h2{margin-top:0}
 .project .sub{color:#555;margin:2px 0 10px}
 .project ul{margin:10px 0;padding-left:22px}
 .project li{margin:3px 0}
-.shots{display:grid;gap:18px;margin:14px 0 4px}
-.shots figure{margin:0}
-.shots a{display:block;border:1px solid #d0d0d0;border-radius:6px;overflow:hidden;background:#fff}
-.shots a:hover{border-color:#999}
-.shots img{display:block;width:100%;height:auto}
-.shots figcaption{color:#555;font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 6px;max-width:560px}
+.shots a{display:block;border:1px solid #d0d0d0;border-radius:6px;overflow:hidden;background:#fff;aspect-ratio:16/10}
+.shots a:hover{border-color:#888}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .tech{color:#555;font-size:14px;margin:6px 0 0}
 section.bottom{padding-bottom:48px}section.bottom h2{margin-top:0}.contact{margin:0}.contact span{margin:0 8px;color:#777}
 footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 40px}
@@ -68,18 +66,9 @@ footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 
         <h3>Courtside</h3>
         <p class="sub">NBA fantasy projections for points leagues</p>
         <div class="shots">
-          <figure>
-            <a href="images/courtside-home.webp"><img src="images/courtside-home.webp" alt="Courtside home page with a fantasy matchup, chance to win, and tonight's games" width="1600" height="984"></a>
-            <figcaption>Home: your matchup, chance to win and tonight's games</figcaption>
-          </figure>
-          <figure>
-            <a href="images/courtside-matchup.webp"><img src="images/courtside-matchup.webp" alt="Courtside matchup view with each roster's daily projections across the week" width="1600" height="1222" loading="lazy"></a>
-            <figcaption>Matchup: each roster's projections day by day</figcaption>
-          </figure>
-          <figure>
-            <a href="images/courtside-player.webp"><img src="images/courtside-player.webp" alt="Courtside projections table with a player detail panel showing a projection range and recent games" width="1600" height="543" loading="lazy"></a>
-            <figcaption>Projections: ranked players with a likely range and recent games</figcaption>
-          </figure>
+          <a href="images/courtside-home.webp"><img src="images/courtside-home.webp" alt="Courtside home page with a fantasy matchup, chance to win, and tonight's games" width="1600" height="984"></a>
+          <a href="images/courtside-matchup.webp"><img src="images/courtside-matchup.webp" alt="Courtside matchup view with each roster's daily projections across the week" width="1600" height="1222" loading="lazy"></a>
+          <a href="images/courtside-player.webp"><img src="images/courtside-player.webp" alt="Courtside projections table with a player detail panel showing a projection range and recent games" width="1600" height="543" loading="lazy"></a>
         </div>
         <ul>
           <li>Built a projection model that predicts each player's minutes and fantasy points per minute, blended with a direct LightGBM model, using only pre-game information such as minute trends, teammates out, opponent defense and pace.</li>
