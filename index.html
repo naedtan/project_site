@@ -35,11 +35,18 @@ section:first-child h2{margin-top:0}
 .project .sub{color:#555;margin:2px 0 10px}
 .project ul{margin:10px 0;padding-left:22px}
 .project li{margin:3px 0}
-.shots{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
-.shots a{display:block;flex:none}
-.shots img{display:block;height:260px;width:auto;border:1px solid #ccc}
+.shots{display:flex;gap:10px;margin:16px 0 8px;width:min(880px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.shots a{display:block;min-width:0;cursor:zoom-in}
+.shots a:nth-child(1){flex:1.626 1 0}
+.shots a:nth-child(2){flex:1.021 1 0}
+.shots img{display:block;width:100%;height:auto;border:1px solid #ccc}
 .shots a:hover img{border-color:#888}
-@media(max-width:600px){.shots a{flex:1 1 100%}.shots img{width:100%;height:auto}}
+@media(max-width:700px){.shots{flex-direction:column;width:100%;left:0;transform:none}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(0,0,0,.8)}
+dialog.lb img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;background:#fff}
+dialog.lb button{display:block;margin:0 0 8px auto;font:600 15px Inter,Arial,sans-serif;color:#fff;background:none;border:0;padding:10px 4px;cursor:pointer}
+dialog.lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tech{color:#555;font-size:14px;margin:6px 0 0}
 section.bottom{padding-bottom:48px}section.bottom h2{margin-top:0}.contact{margin:0}.contact span{margin:0 8px;color:#777}
 footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 40px}
@@ -68,7 +75,7 @@ footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 
         <p class="sub">NBA fantasy projections for points leagues</p>
         <div class="shots">
           <a href="images/courtside-home.webp"><img src="images/courtside-home.webp" alt="Courtside home page with a fantasy matchup, chance to win, and tonight's games" width="1600" height="984"></a>
-          <a href="images/courtside-player.webp"><img src="images/courtside-player.webp" alt="Courtside player card with projected fantasy points, a likely range and a bar chart of recent games" width="693" height="757" loading="lazy"></a>
+          <a href="images/courtside-player.webp"><img src="images/courtside-player.webp" alt="Courtside player card with projected fantasy points, a likely range and a bar chart of recent games" width="693" height="679" loading="lazy"></a>
         </div>
         <ul>
           <li>Built a projection model that predicts each player's minutes and fantasy points per minute, blended with a direct LightGBM model, using only pre-game information such as minute trends, teammates out, opponent defense and pace.</li>
@@ -89,5 +96,28 @@ footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 
 </section>
 
 <footer class="wrap">Nathan Tewinpagti</footer>
+<dialog class="lb" id="lb" aria-label="Screenshot">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" alt="">
+</dialog>
+
+<script>
+{
+  const lb = document.getElementById("lb");
+  const big = document.getElementById("lb-img");
+  for (const a of document.querySelectorAll(".shots a")) {
+    a.addEventListener("click", e => {
+      if (!lb.showModal) return;
+      e.preventDefault();
+      const img = a.querySelector("img");
+      big.src = a.href;
+      big.alt = img.alt;
+      lb.showModal();
+    });
+  }
+  lb.addEventListener("click", () => lb.close());
+  lb.addEventListener("close", () => { big.src = ""; });
+}
+</script>
 </body>
 </html>
