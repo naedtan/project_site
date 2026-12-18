@@ -38,7 +38,7 @@ section:first-child h2{margin-top:0}
 .shots{display:flex;gap:10px;margin:16px 0 8px;width:min(880px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
 .shots a{display:block;min-width:0;cursor:zoom-in}
 .shots a:nth-child(1){flex:1.649 1 0}
-.shots a:nth-child(2){flex:1.021 1 0}
+.shots a:nth-child(2){flex:0.541 1 0}
 .shots img{display:block;width:100%;height:auto;border:1px solid #ccc}
 .shots a:hover img{border-color:#888}
 @media(max-width:700px){.shots{flex-direction:column;width:100%;left:0;transform:none}}
@@ -75,7 +75,7 @@ footer{border-top:1px solid #d6d6d6;color:#777;font-size:14px;padding:20px 20px 
         <p class="sub">NBA fantasy projections for points leagues</p>
         <div class="shots">
           <a href="images/courtside-home.webp"><img src="images/courtside-home.webp" alt="Courtside home page with a fantasy matchup, chance to win, and tonight's games" width="1600" height="970"></a>
-          <a href="images/courtside-player.webp"><img src="images/courtside-player.webp" alt="Courtside player card with projected fantasy points, a likely range and a bar chart of recent games" width="693" height="679" loading="lazy"></a>
+          <a href="images/courtside-player.webp"><img src="images/courtside-player.webp" alt="Courtside player card with projected fantasy points, a likely range, recent games and projected stats against season averages" width="514" height="950" loading="lazy"></a>
         </div>
         <ul>
           <li>Built a projection model that predicts each player's minutes and fantasy points per minute, blended with a direct LightGBM model, using only pre-game information such as minute trends, teammates out, opponent defense and pace.</li>
